@@ -5,6 +5,8 @@ import (
 )
 
 func main() {
-	p := tea.NewProgram(model{})
+	p := tea.NewProgram(
+		model{city: "Teresina", country: "BR", temperature: 31, feelsLike: 34, condition: "Cloudy"},
+	)
 	p.Run()
 }

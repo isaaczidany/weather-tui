@@ -1,12 +1,18 @@
 package main
 
 import (
+	"log"
+	"os"
+
 	tea "github.com/charmbracelet/bubbletea"
 )
 
 func main() {
-	p := tea.NewProgram(
-		model{city: "Teresina", country: "BR", temperature: 31, feelsLike: 34, condition: "Cloudy"},
-	)
-	p.Run()
+	if os.Getenv("WEATHER_API_KEY") == "" {
+		log.Fatal("WEATHER_API_KEY not set")
+	}
+	p := tea.NewProgram(initialModel())
+	if err := p.Start(); err != nil {
+		log.Fatal(err)
+	}
 }
